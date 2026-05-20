@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visit-feedback-packet.schema.json",
+  "title": "VisitFeedbackPacket",
+  "type": "object",
+  "required": [
+    "scenario_feedback",
+    "new_scenarios_raised_on_site",
+    "business_quotes",
+    "observed_pressure_sources",
+    "observed_current_workflows",
+    "observed_blockers",
+    "observed_stakeholders",
+    "cs_manual_notes"
+  ],
+  "properties": {
+    "scenario_feedback": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scenario_id", "status", "customer_reaction", "why", "follow_up_value"],
+        "properties": {
+          "scenario_id": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["认可", "部分认可", "否决", "未触达"]
+          },
+          "customer_reaction": { "type": "string" },
+          "why": { "type": "string" },
+          "follow_up_value": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "new_scenarios_raised_on_site": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "business_quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["speaker", "quote", "theme"],
+        "properties": {
+          "speaker": { "type": "string" },
+          "quote": { "type": "string" },
+          "theme": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "observed_pressure_sources": { "type": "array", "items": { "type": "string" } },
+    "observed_current_workflows": { "type": "array", "items": { "type": "string" } },
+    "observed_blockers": { "type": "array", "items": { "type": "string" } },
+    "observed_stakeholders": { "type": "array", "items": { "type": "string" } },
+    "cs_manual_notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

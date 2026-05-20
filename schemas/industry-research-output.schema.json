@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "industry-research-output.schema.json",
+  "title": "IndustryResearchOutput",
+  "type": "object",
+  "required": ["行业概览", "赛道分析", "企业洞察", "切入点建议", "待核实项", "提示词包"],
+  "properties": {
+    "行业概览": {
+      "type": "object",
+      "required": ["行业定位", "行业阶段", "核心痛点", "关键指标"],
+      "properties": {
+        "行业定位": { "type": "string" },
+        "行业阶段": { "type": "string" },
+        "核心痛点": { "type": "array", "items": { "type": "string" } },
+        "关键指标": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "赛道分析": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["赛道名称", "赛道判断", "BI机会"],
+        "properties": {
+          "赛道名称": { "type": "string" },
+          "赛道判断": { "type": "string" },
+          "BI机会": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "企业洞察": {
+      "type": "object",
+      "required": ["企业画像", "数字化现状", "可能切入口"],
+      "properties": {
+        "企业画像": { "type": "string" },
+        "数字化现状": { "type": "string" },
+        "可能切入口": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "切入点建议": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["方向", "对应产品", "业务价值"],
+        "properties": {
+          "方向": { "type": "string" },
+          "对应产品": { "type": "string" },
+          "业务价值": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "待核实项": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "提示词包": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["名称", "用途", "内容"],
+        "properties": {
+          "名称": { "type": "string" },
+          "用途": { "type": "string" },
+          "内容": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

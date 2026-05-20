@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill-2b-input.schema.json",
+  "title": "Skill2BInput",
+  "type": "object",
+  "required": ["shared_context", "skill2a_output", "presentation_preferences"],
+  "properties": {
+    "shared_context": { "$ref": "shared-context.schema.json" },
+    "skill2a_output": { "$ref": "skill-2a-output.schema.json" },
+    "presentation_preferences": {
+      "type": "object",
+      "required": ["tone", "audience", "language"],
+      "properties": {
+        "tone": { "type": "string" },
+        "audience": { "type": "string" },
+        "language": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

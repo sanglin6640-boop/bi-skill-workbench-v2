@@ -1,0 +1,135 @@
+{
+  "converged_scenarios": [
+    {
+      "scenario_name": "重点订单出仓异常追踪",
+      "source": "skill1_conservative",
+      "priority": "P1",
+      "business_value": "直接服务客户当前最高压力点，减少重点客户投诉和被动追单。",
+      "feasibility": "high",
+      "resistance_level": "medium",
+      "why_selected": "客户明确认可，已有部分数据基础，且能快速体现 BI 价值。"
+    },
+    {
+      "scenario_name": "计划变更与执行偏差看板",
+      "source": "skill1_conservative",
+      "priority": "P1",
+      "business_value": "帮助把计划变更后的执行断点透明化，减少沟通链路损耗。",
+      "feasibility": "medium",
+      "resistance_level": "medium",
+      "why_selected": "客户明确表示这是真实痛点，适合与异常订单场景联动推进。"
+    },
+    {
+      "scenario_name": "插单影响评估与提前预警",
+      "source": "skill1_exploratory",
+      "priority": "P2",
+      "business_value": "帮助计划经理提前判断插单会压缩哪些已有承诺订单。",
+      "feasibility": "medium",
+      "resistance_level": "medium",
+      "why_selected": "客户认可价值，但需要先沉淀影响判断规则。",
+      "why_not_selected_if_downgraded": "作为第二阶段场景更稳，避免首轮范围过大。"
+    }
+  ],
+  "business_experience_extraction": {
+    "metric_judgement_rules": [
+      "不是所有晚出仓都算高风险，重点客户和次日必达订单优先级最高。",
+      "异常判断不仅看是否延迟，还要看是否影响承诺时间。"
+    ],
+    "management_rules": [
+      "重点订单需要被单独标识和优先跟踪。",
+      "计划变更后需要明确谁负责确认执行是否同步。"
+    ],
+    "implicit_constraints": [
+      "客户短期不希望先做复杂接口治理。",
+      "当前业务团队更愿意接受贴近日常动作的 BI 场景。"
+    ],
+    "exception_handling_logic": [
+      "出现重点订单风险时，计划经理会先人工确认仓储与排产状态，再决定是否升级。",
+      "插单接入前需要先判断会影响哪些原承诺订单。"
+    ],
+    "cross_team_dependencies": [
+      "仓储主管需要参与异常出仓口径确认。",
+      "IT 接口负责人需要评估 MES/WMS 状态同步能力。"
+    ],
+    "terminology_glossary": [
+      {
+        "term": "重点订单",
+        "meaning": "会影响重点客户、次日必达或领导明确关注的订单。"
+      },
+      {
+        "term": "计划变更闭环",
+        "meaning": "计划调整后，各执行环节是否完成同步确认。"
+      }
+    ]
+  },
+  "metric_build_plan": [
+    {
+      "scenario_name": "重点订单出仓异常追踪",
+      "core_metrics": ["重点订单出仓及时率", "重点订单异常数", "异常滞留时长"],
+      "metric_definition": [
+        "重点订单出仓及时率 = 在承诺时间内完成出仓的重点订单数 / 重点订单总数",
+        "异常滞留时长 = 订单进入异常状态到关闭的时长"
+      ],
+      "business_meaning": [
+        "衡量重点客户承诺是否真正被守住",
+        "帮助区分普通延迟与需要立即处理的高风险订单"
+      ],
+      "data_source_candidates": ["ERP 订单主数据", "WMS 出仓状态", "人工重点订单标签"],
+      "calculation_logic": [
+        "需要先确认重点订单的打标规则",
+        "需确认承诺时间字段来自订单承诺还是人工维护"
+      ],
+      "owner_role": "计划经理",
+      "validation_questions": [
+        "重点订单由谁定义和维护？",
+        "出现异常后由谁确认关闭？"
+      ]
+    },
+    {
+      "scenario_name": "计划变更与执行偏差看板",
+      "core_metrics": ["计划变更次数", "变更后执行偏差率", "未闭环变更单数"],
+      "metric_definition": [
+        "变更后执行偏差率 = 变更后未按新计划执行的任务数 / 变更任务总数"
+      ],
+      "business_meaning": [
+        "帮助看见计划改动后哪些环节没有及时跟上",
+        "减少班组、仓储、排产之间的断点"
+      ],
+      "data_source_candidates": ["MES 计划状态", "WMS 执行状态", "Excel 变更记录"],
+      "calculation_logic": [
+        "需确认变更记录是否统一维护",
+        "需定义何时算未闭环"
+      ],
+      "owner_role": "计划经理",
+      "validation_questions": [
+        "变更记录现在由谁维护？",
+        "哪些执行环节最常见掉队？"
+      ]
+    }
+  ],
+  "execution_todo": [
+    {
+      "next_action": "整理重点订单定义规则并确认承诺时间字段来源",
+      "target_date": "2026-05-27",
+      "owner": "计划经理",
+      "dependency": "供应链总监确认重点客户范围",
+      "risk_note": "如果重点订单规则不统一，预警可信度会受影响。"
+    },
+    {
+      "next_action": "准备低保真 demo，展示重点订单异常追踪和计划变更闭环两个页面",
+      "target_date": "2026-05-30",
+      "owner": "客户成功团队",
+      "dependency": "客户提供一批真实样例订单字段",
+      "risk_note": "若字段样例不足，demo 只能展示结构不展示真实口径。"
+    }
+  ],
+  "next_visit_suggestion": {
+    "next_visit_goal": "用更贴近日常动作的 demo 验证客户是否认可场景优先级和指标口径。",
+    "missing_information_to_collect": [
+      "重点订单标记规则",
+      "承诺时间字段来源",
+      "计划变更记录维护方式"
+    ],
+    "who_should_join_next_time": ["计划经理", "仓储主管", "IT 接口负责人"],
+    "what_demo_to_prepare": ["重点订单异常追踪页面", "计划变更闭环页面", "插单影响评估草图"]
+  }
+}

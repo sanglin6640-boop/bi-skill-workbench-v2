@@ -1,0 +1,238 @@
+{
+  "research_confirmation": {
+    "调研对象": "供应链计划经理、仓储主管、IT 接口负责人",
+    "客户预期": "找到供应链部门最适合先落地的 BI 场景，并准备下一轮演示。",
+    "项目背景": "客户已有管理层 BI，但业务部门使用较浅，希望推动新部门破圈。",
+    "时间要求": "希望一周内完成初步调研和方案方向确认。",
+    "范围边界": "优先聊供应链执行透明化，不先展开复杂主数据治理。"
+  },
+  "research_mode": {
+    "模式": "探索引导模式",
+    "判断依据": "客户明确有‘把 BI 用起来’的诉求，但还没有完全成型的供应链主题清单。"
+  },
+  "research_rhythm": {
+    "节奏": "集中调研",
+    "推荐原因": "客户现场时间集中，适合将初调与方向确认合并，减少来回沟通。"
+  },
+  "stakeholders_initial": [
+    {
+      "姓名或角色": "计划经理",
+      "层级": "管理层",
+      "关注点": "重点订单保供、计划变更闭环、插单冲击"
+    },
+    {
+      "姓名或角色": "仓储主管",
+      "层级": "执行层",
+      "关注点": "出仓节奏、异常处理、责任闭环"
+    },
+    {
+      "姓名或角色": "IT 接口负责人",
+      "层级": "支撑层",
+      "关注点": "MES/WMS 接口复杂度、系统口径一致性"
+    }
+  ],
+  "question_framework_7_categories": [
+    {
+      "类别": "A. 业务理解类",
+      "主问题": "您日常最花精力盯的供应链事项是什么？",
+      "追问链": [
+        "这些事项里哪件最影响您日常节奏？",
+        "最近一次最典型的问题发生在什么环节？"
+      ],
+      "提问原因": "先建立业务语境，避免一上来就聊系统。"
+    },
+    {
+      "类别": "B. 数据与技术类",
+      "主问题": "您做交付判断时最需要看哪些数据？",
+      "追问链": [
+        "这些数据分别来自哪个系统？",
+        "哪些数据目前您不太信？"
+      ],
+      "提问原因": "判断当前数据支撑能力和系统口径问题。"
+    },
+    {
+      "类别": "C. 现状与目标类",
+      "主问题": "现在最卡的地方是什么？理想状态又是什么？",
+      "追问链": [
+        "如果先解决一件事，您最希望先动哪件？"
+      ],
+      "提问原因": "确认优先级和 quick win。"
+    },
+    {
+      "类别": "D. 过程处理类",
+      "主问题": "计划变更后，这个流程是怎么继续往下走的？",
+      "追问链": [
+        "谁确认计划变更已经同步到执行环节？"
+      ],
+      "提问原因": "理解执行断点。"
+    },
+    {
+      "类别": "E. 人与组织类",
+      "主问题": "这类问题出现后，通常谁来拍板？谁要配合？",
+      "追问链": [
+        "哪个角色最容易成为卡点？"
+      ],
+      "提问原因": "摸清组织关系和推进路径。"
+    },
+    {
+      "类别": "F. 风险与挑战类",
+      "主问题": "什么情况下最容易把这件事搞砸？",
+      "追问链": [
+        "如果异常没有被及时发现，最坏影响是什么？"
+      ],
+      "提问原因": "识别真实风险。"
+    },
+    {
+      "类别": "G. 期望与合作类",
+      "主问题": "如果我们来帮您，您最希望先看到什么样的结果？",
+      "追问链": [
+        "是更快发现异常，还是更快推动协同？"
+      ],
+      "提问原因": "收束合作方式和验收标准。"
+    }
+  ],
+  "visit_hypothesis_summary": "本次拜访对象大概率正承受准交率和重点订单保供压力。她更可能先关心临时插单、出仓延迟、计划变更落地情况，而不是先关心行业最佳实践。当前最需要现场确认的是：她的压力来自领导考核、月度汇报，还是经销商投诉升级。",
+  "candidate_scenarios": [
+    {
+      "scenario_id": "S1",
+      "scenario_type": "conservative",
+      "scenario_name": "重点订单出仓异常追踪",
+      "target_role": "计划经理",
+      "business_value": "帮助计划经理第一时间识别影响重点客户交付的异常订单，减少临时追单。",
+      "core_metric_directions": ["重点订单出仓及时率", "异常订单数", "异常滞留时长"],
+      "relation_to_known_info": "high",
+      "generation_basis": "已知痛点直接提到出仓慢、重点订单异常无法提前预警。",
+      "why_conservative_or_exploratory": "和已知问题高度一致，客户极可能直接认可。",
+      "suggested_usage": "适合直接深聊",
+      "opening_probe": "如果今天有几张重点订单快超时了，您现在通常通过什么方式最先发现？"
+    },
+    {
+      "scenario_id": "S2",
+      "scenario_type": "conservative",
+      "scenario_name": "计划变更与执行偏差看板",
+      "target_role": "计划经理",
+      "business_value": "让计划经理快速看到变更后哪些工单、产线或仓储节点没有按新计划执行。",
+      "core_metric_directions": ["计划变更次数", "变更后执行偏差率", "未闭环变更单数"],
+      "relation_to_known_info": "high",
+      "generation_basis": "前置信息明确提到计划与执行脱节、现场靠 Excel 和群消息追踪。",
+      "why_conservative_or_exploratory": "问题已被直接表达，属于保守场景。",
+      "suggested_usage": "适合直接深聊",
+      "opening_probe": "最近计划改动后，最容易失控的是哪一段，是排产、拣货还是出仓协同？"
+    },
+    {
+      "scenario_id": "S3",
+      "scenario_type": "conservative",
+      "scenario_name": "MES/WMS 口径差异定位",
+      "target_role": "计划经理",
+      "business_value": "帮助业务部门定位为什么同一批订单在不同系统里状态不一致，减少扯皮。",
+      "core_metric_directions": ["状态不一致订单数", "口径差异分布", "差异关闭周期"],
+      "relation_to_known_info": "high",
+      "generation_basis": "已知痛点和已知阻塞都指向跨系统数据口径问题。",
+      "why_conservative_or_exploratory": "与现有问题和实施阻塞都高度相关。",
+      "suggested_usage": "适合直接深聊",
+      "opening_probe": "您现在最难判断的，是订单到底卡在真实执行，还是卡在系统状态不同步？"
+    },
+    {
+      "scenario_id": "S4",
+      "scenario_type": "exploratory",
+      "scenario_name": "重点经销商保供优先级驾驶舱",
+      "target_role": "计划经理",
+      "business_value": "把客户分级和订单紧急度结合，帮助优先保障关键经销商订单。",
+      "core_metric_directions": ["重点经销商准交率", "优先级订单响应时长", "保供成功率"],
+      "relation_to_known_info": "medium",
+      "generation_basis": "前置信息提到旺季备货和重点订单保供，但尚未确认客户内部是否已有明确分级规则。",
+      "why_conservative_or_exploratory": "具备业务合理性，但还依赖现场确认客户分级口径。",
+      "suggested_usage": "适合试探切入",
+      "opening_probe": "在您这里，哪些订单会被默认放到最高优先级，判断依据是客户级别、金额还是交付节点？"
+    },
+    {
+      "scenario_id": "S5",
+      "scenario_type": "exploratory",
+      "scenario_name": "跨工厂协同补货预警",
+      "target_role": "计划经理",
+      "business_value": "提前识别某工厂缺口是否需要其他工厂或仓库支持，降低临时调拨混乱。",
+      "core_metric_directions": ["跨工厂调拨次数", "缺货预警命中率", "补货响应周期"],
+      "relation_to_known_info": "medium",
+      "generation_basis": "客户有多工厂结构，计划经理可能承担跨工厂协同，但前置信息未直接提到。",
+      "why_conservative_or_exploratory": "属于基于组织形态的合理推断，需要轻试探。",
+      "suggested_usage": "适合试探切入",
+      "opening_probe": "如果某工厂临时短缺，您现在是否会看全局库存和产能，还是主要靠人工协调？"
+    },
+    {
+      "scenario_id": "S6",
+      "scenario_type": "exploratory",
+      "scenario_name": "插单影响评估与提前预警",
+      "target_role": "计划经理",
+      "business_value": "帮助计划经理判断插单会影响哪些已有订单和资源，避免只靠经验拍板。",
+      "core_metric_directions": ["插单次数", "受影响订单数", "插单导致的准交损失"],
+      "relation_to_known_info": "medium",
+      "generation_basis": "怀疑领导关注临时插单影响，但需要现场确认这是当前重点压力。",
+      "why_conservative_or_exploratory": "和 suspected pressure 有关，但没有被客户直接确认。",
+      "suggested_usage": "适合试探切入",
+      "opening_probe": "最近如果突然插一个急单，您最担心它冲击的是排产、出仓还是重点客户承诺？"
+    }
+  ],
+  "guided_question_framework": {
+    "opening_questions": [
+      "您最近最关注、最花精力的三件事分别是什么？",
+      "如果这周只能解决一件供应链问题，您最想先解决哪件？"
+    ],
+    "pressure_source_questions": [
+      "这些事更多是领导要求、客户投诉，还是月度汇报节点带来的压力？",
+      "最近有没有哪项指标特别被反复追问？"
+    ],
+    "current_process_questions": [
+      "您现在通常怎么追踪订单执行和异常情况？",
+      "计划变更后，靠哪些系统或表格确认执行是否跟上？"
+    ],
+    "blocker_questions": [
+      "哪些问题明知道重要，但现在最难推进？",
+      "如果想把这件事透明化，通常卡在数据、协同还是口径上？"
+    ],
+    "scenario_probe_questions": [
+      "如果能提前半天看到重点订单出仓异常，您判断会先改哪个动作？",
+      "计划变更后，您更想先看到结果偏差，还是先看到哪个环节没有跟上？"
+    ],
+    "closing_confirmation_questions": [
+      "今天聊的这些里，您觉得最值得优先往下细化的是哪两块？",
+      "如果我们下次准备一个更贴近您场景的 demo，最希望先围绕什么做？"
+    ]
+  },
+  "risk_alerts": [
+    {
+      "risk_name": "MES 与 WMS 状态不同步",
+      "trigger_signal": "客户频繁提到系统里看到的状态和现场判断不一致。",
+      "likely_blocking_roles": ["IT", "数据团队", "仓储负责人"],
+      "impact_if_true": "即使业务认可场景，也会因为口径问题先卡在可信度上。",
+      "how_to_verify_on_site": "追问最近一次状态判断不一致的具体案例，以及最终以哪个系统为准。"
+    },
+    {
+      "risk_name": "部门只把 BI 当汇报工具",
+      "trigger_signal": "客户只关心给领导展示，无法描述日常动作怎么因为数据而改变。",
+      "likely_blocking_roles": ["业务负责人"],
+      "impact_if_true": "容易把需求做成月报翻版，难以形成高频业务使用。",
+      "how_to_verify_on_site": "追问日常动作场景，看是否能说出具体监控与处理动作。"
+    }
+  ],
+  "opportunity_prompts": [
+    {
+      "opportunity_name": "异常订单提前识别",
+      "trigger_signal": "客户提到现在总是事后才知道订单延误。",
+      "bi_capability_hook": "异常监控与预警",
+      "recommended_follow_up": "顺势讨论哪些订单最值得优先预警，以及预警后谁采取动作。"
+    },
+    {
+      "opportunity_name": "计划变更闭环追踪",
+      "trigger_signal": "客户描述计划改了，但现场执行未同步。",
+      "bi_capability_hook": "变更追踪与闭环分析",
+      "recommended_follow_up": "追问变更后的确认节点、责任角色和最常失步的环节。"
+    }
+  ],
+  "html_report_outline": [
+    "总览页：客户背景、调研目标、调研模式、节奏建议",
+    "干系人页：角色、关注点、建议交流事项",
+    "问题树页：7 大类问题与追问链",
+    "业务场景页：6 个候选场景与使用建议",
+    "风险与机会页：风险点、机会点、待确认事项"
+  ]
+}

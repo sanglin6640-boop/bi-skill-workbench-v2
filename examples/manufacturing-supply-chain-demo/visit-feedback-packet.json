@@ -1,0 +1,88 @@
+{
+  "scenario_feedback": [
+    {
+      "scenario_id": "S1",
+      "status": "认可",
+      "customer_reaction": "计划经理表示重点订单异常确实最头疼，现在主要靠微信群和人工盯。",
+      "why": "影响客户投诉和领导追责，优先级高。",
+      "follow_up_value": "适合进入 P1 推荐。"
+    },
+    {
+      "scenario_id": "S2",
+      "status": "认可",
+      "customer_reaction": "确认计划变更后执行偏差经常没人统一跟。",
+      "why": "跨班组和跨仓沟通链路长，闭环慢。",
+      "follow_up_value": "适合作为 P1/P2 场景继续展开。"
+    },
+    {
+      "scenario_id": "S3",
+      "status": "部分认可",
+      "customer_reaction": "客户认可口径问题存在，但表示短期内先不想碰复杂接口治理。",
+      "why": "担心 IT 排期长。",
+      "follow_up_value": "适合做中期支撑项，不适合作为第一落地点。"
+    },
+    {
+      "scenario_id": "S4",
+      "status": "认可",
+      "customer_reaction": "客户提到确实会优先保重点经销商，但还没有统一透明规则。",
+      "why": "现在主要靠经理经验判断。",
+      "follow_up_value": "可以吸收进业务经验沉淀。"
+    },
+    {
+      "scenario_id": "S5",
+      "status": "未触达",
+      "customer_reaction": "现场未展开跨工厂补货讨论。",
+      "why": "当前主要时间放在重点订单与插单影响。",
+      "follow_up_value": "保留为备选。"
+    },
+    {
+      "scenario_id": "S6",
+      "status": "认可",
+      "customer_reaction": "插单影响评估被客户认为很有价值，因为最近频繁遇到急单。",
+      "why": "当前只能靠资深计划员判断冲击。",
+      "follow_up_value": "适合作为 P2 推荐。"
+    }
+  ],
+  "new_scenarios_raised_on_site": [
+    "重点客户订单承诺时间与实际出仓偏差预警"
+  ],
+  "business_quotes": [
+    {
+      "speaker": "计划经理",
+      "quote": "我们不是所有晚出仓都算大问题，重点客户和次日必须到的订单才最危险。",
+      "theme": "指标判断规则"
+    },
+    {
+      "speaker": "计划经理",
+      "quote": "插单不是不能接，怕的是接了以后没人能马上看清会压到哪些原本要发的订单。",
+      "theme": "插单影响逻辑"
+    },
+    {
+      "speaker": "计划经理",
+      "quote": "系统里都能看到一点，但没人能把计划改动后哪些环节没跟上串起来看。",
+      "theme": "当前流程卡点"
+    }
+  ],
+  "observed_pressure_sources": [
+    "重点客户投诉风险",
+    "领导对准交率连续追问",
+    "旺季插单增加"
+  ],
+  "observed_current_workflows": [
+    "重点订单靠人工标记和微信群盯进度",
+    "计划变更后用 Excel 做二次核对",
+    "异常升级主要通过电话和群消息推动"
+  ],
+  "observed_blockers": [
+    "跨系统状态口径不一致",
+    "缺少统一优先级规则展示",
+    "IT 资源有限"
+  ],
+  "observed_stakeholders": [
+    "计划经理",
+    "仓储主管",
+    "IT 接口负责人",
+    "供应链总监"
+  ],
+  "cs_manual_notes": "现场明显更愿意先聊异常订单和计划变更闭环，对纯数据治理兴趣不高。下次 demo 应更贴近日常动作而不是大而全。"
+}

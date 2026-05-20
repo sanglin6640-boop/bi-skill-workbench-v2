@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill-2a-input.schema.json",
+  "title": "Skill2AInput",
+  "type": "object",
+  "required": [
+    "shared_context",
+    "skill1_output",
+    "meeting_record",
+    "visit_feedback_packet"
+  ],
+  "properties": {
+    "shared_context": { "$ref": "shared-context.schema.json" },
+    "industry_research_output": { "$ref": "industry-research-output.schema.json" },
+    "skill1_output": { "$ref": "skill-1-output.schema.json" },
+    "meeting_record": {
+      "type": "object",
+      "required": ["transcript_text", "meeting_minutes"],
+      "properties": {
+        "transcript_text": { "type": "string" },
+        "meeting_minutes": { "type": "string" },
+        "summary_by_cs": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "visit_feedback_packet": { "$ref": "visit-feedback-packet.schema.json" }
+  },
+  "additionalProperties": false
+}

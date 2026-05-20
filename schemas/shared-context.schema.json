@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shared-context.schema.json",
+  "title": "SharedContext",
+  "type": "object",
+  "required": [
+    "customer_profile",
+    "visit_context",
+    "target_person",
+    "known_inputs"
+  ],
+  "properties": {
+    "customer_profile": {
+      "type": "object",
+      "required": ["customer_name", "industry"],
+      "properties": {
+        "customer_name": { "type": "string" },
+        "industry": { "type": "string" },
+        "sub_industry": { "type": "string" },
+        "company_scale": { "type": "string" },
+        "region": { "type": "string" },
+        "business_stage": { "type": "string" },
+        "existing_bi_status": { "type": "string" },
+        "existing_data_systems": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "existing_dashboards": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "historical_project_context": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "visit_context": {
+      "type": "object",
+      "required": ["visit_type", "visit_goal"],
+      "properties": {
+        "visit_type": {
+          "type": "string",
+          "enum": ["新部门破圈", "既有项目深化", "某场景推不动", "新用BI", "复盘回访"]
+        },
+        "visit_trigger": { "type": "string" },
+        "visit_goal": { "type": "string" },
+        "expected_outcome": { "type": "string" },
+        "meeting_date": { "type": "string" },
+        "meeting_format": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "target_person": {
+      "type": "object",
+      "required": ["department", "role_title"],
+      "properties": {
+        "department": { "type": "string" },
+        "role_title": { "type": "string" },
+        "name": { "type": "string" },
+        "management_level": { "type": "string" },
+        "known_kpis": { "type": "array", "items": { "type": "string" } },
+        "suspected_pressure_sources": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "known_recent_tasks": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "known_inputs": {
+      "type": "object",
+      "required": ["known_pain_points"],
+      "properties": {
+        "previous_communications": { "type": "string" },
+        "known_pain_points": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "known_success_cases": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "known_blockers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sensitive_topics": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "available_materials": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "input_quality_flags": {
+      "type": "object",
+      "properties": {
+        "missing_critical_info": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidence_notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

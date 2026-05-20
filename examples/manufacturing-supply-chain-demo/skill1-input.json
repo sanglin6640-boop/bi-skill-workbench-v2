@@ -1,0 +1,58 @@
+{
+  "shared_context": {
+    "customer_profile": {
+      "customer_name": "华东智造股份",
+      "industry": "制造业",
+      "sub_industry": "汽车零部件",
+      "company_scale": "年营收 50 亿级，3 个工厂，20+ 仓储节点",
+      "region": "华东",
+      "business_stage": "已有经营分析 BI，业务部门应用较浅",
+      "existing_bi_status": "管理层月报已上线，但供应链部门日常使用不深",
+      "existing_data_systems": ["ERP", "MES", "WMS", "TMS"],
+      "existing_dashboards": ["经营驾驶舱", "订单交付周报"],
+      "historical_project_context": "此前 BI 主要服务管理层汇报，尚未形成供应链异常追踪场景。"
+    },
+    "visit_context": {
+      "visit_type": "新部门破圈",
+      "visit_trigger": "客户成功团队希望在既有项目基础上推动供应链部门深度使用 BI。",
+      "visit_goal": "识别供应链计划经理最关心的问题，并找到 2-3 个可落地的 BI 场景。",
+      "expected_outcome": "形成下次汇报可用的业务方案雏形。",
+      "meeting_date": "2026-05-23",
+      "meeting_format": "客户现场拜访"
+    },
+    "target_person": {
+      "department": "供应链管理部",
+      "role_title": "计划经理",
+      "name": "陈晨",
+      "management_level": "部门中层",
+      "known_kpis": ["订单准交率", "出仓及时率", "计划达成率"],
+      "suspected_pressure_sources": ["月度准交率承压", "领导要求减少临时插单影响", "跨工厂协同效率"],
+      "known_recent_tasks": ["旺季备货", "经销商重点订单保供", "月度运营复盘"]
+    },
+    "known_inputs": {
+      "previous_communications": "客户提到计划与执行经常脱节，现场追单靠群消息和 Excel。",
+      "known_pain_points": [
+        "出仓慢导致客户投诉",
+        "计划变更频繁但缺少统一追踪",
+        "MES/WMS 数据口径不一致",
+        "重点订单异常无法提前预警"
+      ],
+      "known_success_cases": ["经营驾驶舱已经被管理层认可"],
+      "known_blockers": ["IT 团队担心跨系统接口复杂", "供应链部门对 BI 价值感知不强"],
+      "sensitive_topics": ["不要直接讨论历史项目推不动是谁的问题"],
+      "available_materials": ["历史周报截图", "经营驾驶舱截图", "前次会议纪要"]
+    },
+    "input_quality_flags": {
+      "missing_critical_info": ["未确认计划经理当前最关注的三件事排序", "未确认 TMS 数据可用性"],
+      "confidence_notes": "对部门整体痛点较有把握，但对当前人和当前节点的压力来源仍需现场确认。"
+    }
+  },
+  "output_language": "zh-CN",
+  "scenario_count_fixed": 6,
+  "conservative_count": 3,
+  "exploratory_count": 3,
+  "focus_principle": "human-centered",
+  "artifact_format": "markdown",
+  "time_budget_minutes": 30,
+  "notes_from_cs": "希望现场先从计划经理当前最烦的问题切入，再逐步试探异常预警与跨系统追踪价值。"
+}

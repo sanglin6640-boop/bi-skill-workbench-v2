@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BI Skill Workbench v2</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">BI Skill Workbench v2</p>
+          <h1>把行业研究、访前调研、业务经验沉淀和客户汇报展示，收进一套可演示的中文工作台</h1>
+          <p class="subtitle">
+            第二版在制造业供应链案例基础上，新增行业研究报告入口，并把 BA 调研方法论并入访前 Skill。
+          </p>
+        </div>
+        <div class="hero-panel" id="hero-panel"></div>
+      </header>
+
+      <nav class="view-switcher" aria-label="视角切换">
+        <button class="view-button is-active" data-view="industry" type="button">行业研究报告</button>
+        <button class="view-button" data-view="internal" type="button">内部工作台</button>
+        <button class="view-button" data-view="client" type="button">客户汇报页</button>
+      </nav>
+
+      <main id="app"></main>
+    </div>
+
+    <script type="module" src="./scripts/app.mjs"></script>
+  </body>
+</html>

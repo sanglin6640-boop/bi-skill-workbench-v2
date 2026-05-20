@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill-1-output.schema.json",
+  "title": "Skill1Output",
+  "type": "object",
+  "required": [
+    "research_confirmation",
+    "research_mode",
+    "research_rhythm",
+    "stakeholders_initial",
+    "question_framework_7_categories",
+    "visit_hypothesis_summary",
+    "candidate_scenarios",
+    "guided_question_framework",
+    "risk_alerts",
+    "opportunity_prompts",
+    "html_report_outline"
+  ],
+  "properties": {
+    "research_confirmation": {
+      "type": "object",
+      "required": ["调研对象", "客户预期", "项目背景", "时间要求", "范围边界"],
+      "properties": {
+        "调研对象": { "type": "string" },
+        "客户预期": { "type": "string" },
+        "项目背景": { "type": "string" },
+        "时间要求": { "type": "string" },
+        "范围边界": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "research_mode": {
+      "type": "object",
+      "required": ["模式", "判断依据"],
+      "properties": {
+        "模式": { "type": "string", "enum": ["方向明确模式", "探索引导模式"] },
+        "判断依据": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "research_rhythm": {
+      "type": "object",
+      "required": ["节奏", "推荐原因"],
+      "properties": {
+        "节奏": { "type": "string", "enum": ["集中调研", "分次调研"] },
+        "推荐原因": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "stakeholders_initial": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["姓名或角色", "层级", "关注点"],
+        "properties": {
+          "姓名或角色": { "type": "string" },
+          "层级": { "type": "string" },
+          "关注点": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "question_framework_7_categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["类别", "主问题", "追问链", "提问原因"],
+        "properties": {
+          "类别": { "type": "string" },
+          "主问题": { "type": "string" },
+          "追问链": { "type": "array", "items": { "type": "string" } },
+          "提问原因": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "visit_hypothesis_summary": { "type": "string" },
+    "candidate_scenarios": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "scenario_type",
+          "scenario_name",
+          "target_role",
+          "business_value",
+          "core_metric_directions",
+          "relation_to_known_info",
+          "generation_basis",
+          "why_conservative_or_exploratory",
+          "suggested_usage",
+          "opening_probe"
+        ],
+        "properties": {
+          "scenario_id": { "type": "string" },
+          "scenario_type": {
+            "type": "string",
+            "enum": ["conservative", "exploratory"]
+          },
+          "scenario_name": { "type": "string" },
+          "target_role": { "type": "string" },
+          "business_value": { "type": "string" },
+          "core_metric_directions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "relation_to_known_info": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "generation_basis": { "type": "string" },
+          "why_conservative_or_exploratory": { "type": "string" },
+          "suggested_usage": { "type": "string" },
+          "opening_probe": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "guided_question_framework": {
+      "type": "object",
+      "required": [
+        "opening_questions",
+        "pressure_source_questions",
+        "current_process_questions",
+        "blocker_questions",
+        "scenario_probe_questions",
+        "closing_confirmation_questions"
+      ],
+      "properties": {
+        "opening_questions": { "type": "array", "items": { "type": "string" } },
+        "pressure_source_questions": { "type": "array", "items": { "type": "string" } },
+        "current_process_questions": { "type": "array", "items": { "type": "string" } },
+        "blocker_questions": { "type": "array", "items": { "type": "string" } },
+        "scenario_probe_questions": { "type": "array", "items": { "type": "string" } },
+        "closing_confirmation_questions": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "risk_alerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "risk_name",
+          "trigger_signal",
+          "likely_blocking_roles",
+          "impact_if_true",
+          "how_to_verify_on_site"
+        ],
+        "properties": {
+          "risk_name": { "type": "string" },
+          "trigger_signal": { "type": "string" },
+          "likely_blocking_roles": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "impact_if_true": { "type": "string" },
+          "how_to_verify_on_site": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "opportunity_prompts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "opportunity_name",
+          "trigger_signal",
+          "bi_capability_hook",
+          "recommended_follow_up"
+        ],
+        "properties": {
+          "opportunity_name": { "type": "string" },
+          "trigger_signal": { "type": "string" },
+          "bi_capability_hook": { "type": "string" },
+          "recommended_follow_up": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "html_report_outline": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

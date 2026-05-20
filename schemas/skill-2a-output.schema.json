@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill-2a-output.schema.json",
+  "title": "Skill2AOutput",
+  "type": "object",
+  "required": [
+    "converged_scenarios",
+    "business_experience_extraction",
+    "metric_build_plan",
+    "execution_todo",
+    "next_visit_suggestion"
+  ],
+  "properties": {
+    "converged_scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scenario_name",
+          "source",
+          "priority",
+          "business_value",
+          "feasibility",
+          "resistance_level",
+          "why_selected"
+        ],
+        "properties": {
+          "scenario_name": { "type": "string" },
+          "source": {
+            "type": "string",
+            "enum": ["skill1_conservative", "skill1_exploratory", "new_from_visit"]
+          },
+          "priority": { "type": "string", "enum": ["P1", "P2", "P3"] },
+          "business_value": { "type": "string" },
+          "feasibility": { "type": "string", "enum": ["high", "medium", "low"] },
+          "resistance_level": { "type": "string", "enum": ["high", "medium", "low"] },
+          "why_selected": { "type": "string" },
+          "why_not_selected_if_downgraded": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "business_experience_extraction": {
+      "type": "object",
+      "required": [
+        "metric_judgement_rules",
+        "management_rules",
+        "implicit_constraints",
+        "exception_handling_logic",
+        "cross_team_dependencies",
+        "terminology_glossary"
+      ],
+      "properties": {
+        "metric_judgement_rules": { "type": "array", "items": { "type": "string" } },
+        "management_rules": { "type": "array", "items": { "type": "string" } },
+        "implicit_constraints": { "type": "array", "items": { "type": "string" } },
+        "exception_handling_logic": { "type": "array", "items": { "type": "string" } },
+        "cross_team_dependencies": { "type": "array", "items": { "type": "string" } },
+        "terminology_glossary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["term", "meaning"],
+            "properties": {
+              "term": { "type": "string" },
+              "meaning": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "metric_build_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scenario_name",
+          "core_metrics",
+          "data_source_candidates",
+          "owner_role",
+          "validation_questions"
+        ],
+        "properties": {
+          "scenario_name": { "type": "string" },
+          "core_metrics": { "type": "array", "items": { "type": "string" } },
+          "metric_definition": { "type": "array", "items": { "type": "string" } },
+          "business_meaning": { "type": "array", "items": { "type": "string" } },
+          "data_source_candidates": { "type": "array", "items": { "type": "string" } },
+          "calculation_logic": { "type": "array", "items": { "type": "string" } },
+          "owner_role": { "type": "string" },
+          "validation_questions": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "execution_todo": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["next_action", "target_date", "owner", "dependency"],
+        "properties": {
+          "next_action": { "type": "string" },
+          "target_date": { "type": "string" },
+          "owner": { "type": "string" },
+          "dependency": { "type": "string" },
+          "risk_note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "next_visit_suggestion": {
+      "type": "object",
+      "required": [
+        "next_visit_goal",
+        "missing_information_to_collect",
+        "who_should_join_next_time",
+        "what_demo_to_prepare"
+      ],
+      "properties": {
+        "next_visit_goal": { "type": "string" },
+        "missing_information_to_collect": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "who_should_join_next_time": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "what_demo_to_prepare": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

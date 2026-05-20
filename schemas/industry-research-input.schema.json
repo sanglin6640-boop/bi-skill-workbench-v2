@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "industry-research-input.schema.json",
+  "title": "IndustryResearchInput",
+  "type": "object",
+  "required": ["企业名称", "所属行业", "研究目标"],
+  "properties": {
+    "企业名称": { "type": "string" },
+    "所属行业": { "type": "string" },
+    "细分赛道": { "type": "string" },
+    "研究目标": { "type": "string" },
+    "已知材料": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "关注产品": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

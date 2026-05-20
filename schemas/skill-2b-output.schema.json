@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill-2b-output.schema.json",
+  "title": "Skill2BOutput",
+  "type": "object",
+  "required": [
+    "client_storyline",
+    "priority_scenario_cards",
+    "dashboard_demo_brief",
+    "meeting_ready_copy",
+    "visual_prompt_pack"
+  ],
+  "properties": {
+    "client_storyline": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "priority_scenario_cards": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["title", "audience", "business_value", "metric_focus", "recommendation_summary"],
+        "properties": {
+          "title": { "type": "string" },
+          "audience": { "type": "string" },
+          "business_value": { "type": "string" },
+          "metric_focus": { "type": "array", "items": { "type": "string" } },
+          "recommendation_summary": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dashboard_demo_brief": {
+      "type": "object",
+      "required": [
+        "page_name",
+        "intended_audience",
+        "layout_structure",
+        "modules",
+        "key_charts",
+        "filters",
+        "drill_down_path"
+      ],
+      "properties": {
+        "page_name": { "type": "string" },
+        "intended_audience": { "type": "string" },
+        "layout_structure": { "type": "string" },
+        "modules": { "type": "array", "items": { "type": "string" } },
+        "key_charts": { "type": "array", "items": { "type": "string" } },
+        "filters": { "type": "array", "items": { "type": "string" } },
+        "drill_down_path": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "meeting_ready_copy": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "visual_prompt_pack": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["prompt_name", "purpose", "prompt_text"],
+        "properties": {
+          "prompt_name": { "type": "string" },
+          "purpose": { "type": "string" },
+          "prompt_text": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

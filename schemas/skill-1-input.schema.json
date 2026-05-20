@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "skill-1-input.schema.json",
+  "title": "Skill1Input",
+  "type": "object",
+  "required": [
+    "shared_context",
+    "output_language",
+    "scenario_count_fixed",
+    "conservative_count",
+    "exploratory_count",
+    "focus_principle"
+  ],
+  "properties": {
+    "shared_context": { "$ref": "shared-context.schema.json" },
+    "output_language": { "type": "string" },
+    "scenario_count_fixed": { "type": "integer", "const": 6 },
+    "conservative_count": { "type": "integer", "const": 3 },
+    "exploratory_count": { "type": "integer", "const": 3 },
+    "focus_principle": { "type": "string", "const": "human-centered" },
+    "artifact_format": { "type": "string" },
+    "time_budget_minutes": { "type": "integer", "minimum": 1 },
+    "notes_from_cs": { "type": "string" }
+  },
+  "additionalProperties": false
+}
